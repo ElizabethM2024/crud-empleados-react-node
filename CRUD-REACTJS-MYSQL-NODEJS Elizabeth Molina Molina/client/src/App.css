@@ -1,0 +1,397 @@
+/* ==============================
+   THEME — Soft Lavender Card UI
+   (Distinct from professor)
+   ============================== */
+
+:root{
+  /* Background */
+  --bg-0:#EEF2FF;   /* lavender */
+  --bg-1:#FDF2F8;   /* pink */
+  --bg-2:#ECFEFF;   /* cyan */
+
+  /* Surfaces */
+  --card:#FFFFFF;
+  --cardTint: rgba(124, 58, 237, 0.06);
+  --stroke: rgba(17, 24, 39, 0.10);
+
+  /* Text */
+  --text:#111827;
+  --muted: rgba(17, 24, 39, 0.65);
+
+  /* Brand */
+  --primary:#7C3AED;   /* violet */
+  --primary2:#06B6D4;  /* cyan */
+  --primary3:#F43F5E;  /* rose */
+
+  /* States */
+  --ok:#10B981;
+  --danger:#EF4444;
+
+  /* Effects */
+  --radius: 22px;
+  --shadow: 0 22px 60px rgba(17,24,39,0.14);
+  --shadowSoft: 0 12px 30px rgba(17,24,39,0.10);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  color: var(--text);
+  background:
+    radial-gradient(900px 600px at 20% 15%, rgba(124,58,237,0.20), transparent 60%),
+    radial-gradient(900px 700px at 80% 35%, rgba(6,182,212,0.16), transparent 60%),
+    radial-gradient(800px 600px at 50% 90%, rgba(244,63,94,0.10), transparent 60%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+}
+
+/* ===== App layout ===== */
+.appShell{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 18px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Optional glow layer (your App has <div className="bgGlow" /> ) */
+.bgGlow{
+  position: fixed;
+  inset: -45%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(124,58,237,0.10), transparent 45%),
+    radial-gradient(circle at 70% 40%, rgba(6,182,212,0.10), transparent 46%),
+    radial-gradient(circle at 50% 80%, rgba(244,63,94,0.08), transparent 50%);
+  filter: blur(18px);
+  animation: floatBg 10s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes floatBg{
+  0%,100%{ transform: translate3d(0,0,0) scale(1); }
+  50%{ transform: translate3d(0,-14px,0) scale(1.02); }
+}
+
+/* ===== Main card ===== */
+.card{
+  width: min(980px, 92vw);
+  background:
+    linear-gradient(180deg, #ffffff, #ffffff),
+    radial-gradient(1200px 600px at 30% 0%, rgba(124,58,237,0.06), transparent 60%);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30px;
+  position: relative;
+  z-index: 1;
+  animation: enter 420ms ease-out both;
+}
+
+@keyframes enter{
+  from{ opacity: 0; transform: translateY(14px) scale(0.985); }
+  to{ opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Header ===== */
+.header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.title{
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 40px);
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+}
+
+.pill{
+  margin-top: 2px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(124,58,237,0.22);
+  background: rgba(124,58,237,0.10);
+  color: rgba(17,24,39,0.92);
+  font-size: 13px;
+  box-shadow: var(--shadowSoft);
+  white-space: nowrap;
+}
+
+/* ===== Toast ===== */
+.toast{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke);
+  background: rgba(255,255,255,0.82);
+  box-shadow: var(--shadowSoft);
+  margin: 10px 0 18px;
+  animation: pop 240ms ease-out both;
+}
+
+@keyframes pop{
+  from{ opacity: 0; transform: translateY(-6px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+.toastDot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.toastOk{
+  border-color: rgba(16,185,129,0.25);
+  background: rgba(16,185,129,0.10);
+}
+.toastOk .toastDot{ background: var(--ok); }
+
+.toastError{
+  border-color: rgba(239,68,68,0.25);
+  background: rgba(239,68,68,0.10);
+}
+.toastError .toastDot{ background: var(--danger); }
+
+/* ===== Form (centered "mini-card" inside main card) ===== */
+.formGrid{
+  width: min(760px, 100%);
+  margin: 0 auto;                 /* ✅ centra el formulario */
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(124,58,237,0.14);
+  background:
+    linear-gradient(180deg, rgba(124,58,237,0.08), rgba(6,182,212,0.06));
+  box-shadow: 0 10px 30px rgba(17,24,39,0.08);
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Each field */
+.field{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+}
+
+.fieldWide{
+  grid-column: 1 / -1;
+}
+
+.label{
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.2px;
+}
+
+/* Inputs */
+input{
+  height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(17,24,39,0.14);
+  background: rgba(255,255,255,0.92);
+  color: var(--text);
+  padding: 0 14px;
+  outline:none;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input::placeholder{
+  color: rgba(17,24,39,0.38);
+}
+
+input:focus{
+  border-color: rgba(124,58,237,0.40);
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.14);
+  transform: translateY(-1px);
+}
+
+/* ===== Buttons row ===== */
+.actions{
+  grid-column: 1 / -1;
+  display:flex;
+  justify-content: center;
+  gap: 16px;               /* ✅ AQUÍ se separan "Actualizar" y "Cancelar" */
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Primary button */
+.btnPrimary{
+  height: 48px;
+  padding: 0 22px;
+  min-width: 220px;
+  border-radius: 999px;
+  border: 0;
+  cursor:pointer;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  background: linear-gradient(90deg, var(--primary), var(--primary2));
+  box-shadow: 0 14px 35px rgba(124,58,237,0.22);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.btnPrimary:hover{
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 42px rgba(124,58,237,0.26);
+}
+.btnPrimary:active{ transform: translateY(0); }
+
+/* Cancel button */
+.btnGhost{
+  height: 48px;
+  padding: 0 18px;
+  min-width: 160px;
+  border-radius: 999px;
+  cursor:pointer;
+  font-weight: 650;
+  border: 1px solid rgba(17,24,39,0.14);
+  background: rgba(255,255,255,0.82);
+  color: rgba(17,24,39,0.78);
+  transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+.btnGhost:hover{
+  background: rgba(255,255,255,0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(17,24,39,0.10);
+}
+
+/* Divider */
+.divider{
+  height: 1px;
+  background: rgba(17,24,39,0.10);
+  margin: 22px 0;
+}
+
+/* ===== Table section ===== */
+.tableWrap{
+  margin-top: 4px;
+}
+
+.subtitle{
+  margin: 0 0 12px;
+  font-size: 22px;
+  letter-spacing: 0.15px;
+}
+
+.tableCard{
+  border-radius: 18px;
+  border: 1px solid rgba(17,24,39,0.10);
+  background: rgba(255,255,255,0.75);
+  overflow: hidden;
+  box-shadow: var(--shadowSoft);
+}
+
+.tabla-registros{
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-registros thead{
+  background: rgba(124,58,237,0.08);
+}
+
+.tabla-registros th,
+.tabla-registros td{
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(17,24,39,0.08);
+  vertical-align: middle;
+}
+
+.tabla-registros th{
+  font-size: 12px;
+  color: rgba(17,24,39,0.62);
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+.tabla-registros tbody tr{
+  transition: background 140ms ease;
+}
+
+.tabla-registros tbody tr:hover{
+  background: rgba(6,182,212,0.06);
+}
+
+/* Monospace ID */
+.mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-weight: 650;
+  color: rgba(17,24,39,0.85);
+}
+
+/* Action buttons in table */
+.rowActions{
+  display:flex;
+  gap: 12px;               /* ✅ separa Editar / Eliminar */
+  align-items:center;
+  flex-wrap: wrap;
+}
+
+.btnSmall{
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(124,58,237,0.22);
+  background: rgba(124,58,237,0.10);
+  color: rgba(17,24,39,0.92);
+  cursor:pointer;
+  font-weight: 650;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.btnSmall:hover{
+  transform: translateY(-1px);
+  background: rgba(124,58,237,0.14);
+}
+
+.btnSmallDanger{
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(239,68,68,0.22);
+  background: rgba(239,68,68,0.10);
+  color: rgba(17,24,39,0.92);
+  cursor:pointer;
+  font-weight: 650;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.btnSmallDanger:hover{
+  transform: translateY(-1px);
+  background: rgba(239,68,68,0.14);
+}
+
+/* Empty state */
+.empty{
+  color: rgba(17,24,39,0.62);
+  padding: 18px 12px;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 760px){
+  .card{ padding: 22px; }
+  .formGrid{
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .actions{
+    gap: 14px;
+  }
+  .btnPrimary, .btnGhost{
+    width: 100%;
+    min-width: 0;
+  }
+}
